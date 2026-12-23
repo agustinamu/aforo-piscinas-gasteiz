@@ -5,6 +5,6 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
     cooldown:
       default-days: 7 # solo versiones con al menos una semana publicadas
