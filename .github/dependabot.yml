@@ -1,10 +1,21 @@
 version: 2
 updates:
-  # El código solo usa la biblioteca estándar de Python. Si algún día hay un
-  # requirements.txt, copiar esta entrada con package-ecosystem: pip.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     cooldown:
       default-days: 7 # solo versiones con al menos una semana publicadas
+    groups:
+      menores: # una sola pull request, que se fusiona sola si pasa las pruebas
+        update-types: [minor, patch]
+
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      menores:
+        update-types: [minor, patch]
