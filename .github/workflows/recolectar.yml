@@ -36,6 +36,6 @@ jobs:
           git push --quiet
       # Solo si todo lo anterior ha ido bien: si dejan de llegar señales, Healthchecks avisa.
       - name: Avisar a Healthchecks
-        run: curl -fsS -m 10 --retry 3 -o /dev/null "$HEALTHCHECK_URL"
+        run: curl -fsS -m 10 --retry 3 -o /dev/null "${HEALTHCHECK_URL//[[:space:]]/}" # sin espacios pegados por error
         env:
           HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
