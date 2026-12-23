@@ -1,25 +1,38 @@
 name: dependabot-fusion
 
-# Prueba las actualizaciones de Dependabot y fusiona solas las menores y los parches.
-# Los cambios de versión mayor se quedan abiertos para revisarlos a mano.
+# Prueba las actualizaciones de Dependabot y fusiona solas las menores y los parches,
+# que llegan en los grupos «menores» de dependabot.yml. Las versiones mayores se
+# quedan abiertas para revisarlas a mano.
 on: pull_request
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
-  fusionar:
+  # Ejecuta código recién actualizado: solo puede leer.
+  probar:
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
       - run: python3 -m unittest
-      - id: datos
-        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
-      - if: contains(fromJSON('["version-update:semver-minor", "version-update:semver-patch"]'), steps.datos.outputs.update-type)
-        run: gh pr merge --squash "$PR"
+
+  # Puede escribir: no descarga código ni usa acciones externas.
+  fusionar:
+    needs: probar
+    if: contains(github.head_ref, '/menores-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - run: gh pr merge --squash --match-head-commit "$SHA" "$PR"
         env:
           PR: ${{ github.event.pull_request.html_url }}
+          SHA: ${{ github.event.pull_request.head.sha }}
           GH_TOKEN: ${{ github.token }}

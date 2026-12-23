@@ -9,6 +9,9 @@ updates:
     groups:
       menores: # una sola pull request, que se fusiona sola si pasa las pruebas
         update-types: [minor, patch]
+      menores-seguridad:
+        applies-to: security-updates
+        update-types: [minor, patch]
 
   - package-ecosystem: pip
     directory: /
@@ -18,4 +21,7 @@ updates:
       default-days: 7
     groups:
       menores:
+        update-types: [minor, patch]
+      menores-seguridad:
+        applies-to: security-updates
         update-types: [minor, patch]
