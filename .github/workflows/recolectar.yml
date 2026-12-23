@@ -34,3 +34,8 @@ jobs:
           git commit --quiet -m "datos: $(date -u +'%Y-%m-%d %H:%M') UTC"
           git pull --rebase --quiet
           git push --quiet
+      # Solo si todo lo anterior ha ido bien: si dejan de llegar señales, Healthchecks avisa.
+      - name: Avisar a Healthchecks
+        run: curl -fsS -m 10 --retry 3 -o /dev/null "$HEALTHCHECK_URL"
+        env:
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
