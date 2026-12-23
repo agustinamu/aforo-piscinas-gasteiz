@@ -1,0 +1,13 @@
+[
+  {"codigo": "2",  "nombre": "Mendizorrotza", "aforo": null, "vasos": {}, "nota": "El recuento incluye el gimnasio Kirolklub; el Ayuntamiento no publica aforo en la ficha"},
+  {"codigo": "4",  "nombre": "Iparralde",  "aforo": 182, "vasos": {"25 m": 104, "aprendizaje": 23}},
+  {"codigo": "6",  "nombre": "Judimendi",  "aforo": 250, "vasos": {"25 m": 100, "aprendizaje": 21}},
+  {"codigo": "26", "nombre": "Lakua",      "aforo": 187, "vasos": {"25 m": 104, "aprendizaje": 25}},
+  {"codigo": "28", "nombre": "Abetxuko",   "aforo": 180, "vasos": {"25 m": 104, "aprendizaje": 25}},
+  {"codigo": "34", "nombre": "Hegoalde",   "aforo": 145, "vasos": {"25 m": 104}},
+  {"codigo": "35", "nombre": "Aldabe",     "aforo": 170, "vasos": {"25 m": 104, "aprendizaje": 25}},
+  {"codigo": "49", "nombre": "San Andrés", "aforo": 180, "vasos": {"25 m": 100, "aprendizaje": 31}},
+  {"codigo": "54", "nombre": "Ibaiondo",   "aforo": 250, "vasos": {"25 m": 83, "lúdica": 44, "hidromasaje": 36}},
+  {"codigo": "64", "nombre": "Zabalgana",  "aforo": 250, "vasos": {"25 m": 100, "infantil": 32, "juegos": 40}},
+  {"codigo": "65", "nombre": "Salburua",   "aforo": 180, "vasos": {"25 m": 66, "aprendizaje": 50}}
+]
