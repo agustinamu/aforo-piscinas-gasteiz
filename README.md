@@ -17,5 +17,9 @@ Fuente de los datos: Ayuntamiento de Vitoria-Gasteiz.
 
 Pruebas: `python3 -m unittest`
 
+La recogida es un workflow de GitHub Actions que lanza cada 15 minutos un Worker de Cloudflare
+(`disparador/`). Para desplegarlo: `npx wrangler deploy` y `npx wrangler secret put GITHUB_TOKEN`
+(token limitado a este repositorio, permiso *Actions: read and write*).
+
 Proyecto relacionado: [swim-time](https://github.com/asiermartinez/swim-time), con gráficas y
 calendarios de horas tranquilas y datos desde septiembre de 2026.

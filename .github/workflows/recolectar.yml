@@ -1,10 +1,7 @@
 name: recolectar
 
 on:
-  # Cada 15 min de 04:07 a 20:52 UTC: cubre 06:07-21:30 en Vitoria en verano e invierno.
-  # Se evita el minuto 0 porque GitHub retrasa más las tareas a la hora en punto.
-  schedule:
-    - cron: "7,22,37,52 4-20 * * *"
+  # Lo lanza cada 15 min el Worker de Cloudflare de disparador/: el horario de GitHub no saltaba.
   workflow_dispatch:
 
 permissions:

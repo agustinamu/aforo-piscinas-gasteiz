@@ -1,0 +1,11 @@
+{
+  "name": "disparador-aforo",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  // Sin dirección pública: solo se ejecuta por horario.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // Cada 15 min de 04:07 a 20:52 UTC: cubre 06:07-21:30 en Vitoria en verano e invierno.
+  "triggers": { "crons": ["7,22,37,52 4-20 * * *"] }
+}
