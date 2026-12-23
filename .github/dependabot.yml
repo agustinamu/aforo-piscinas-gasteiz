@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # El código solo usa la biblioteca estándar de Python. Si algún día hay un
+  # requirements.txt, añadir aquí otra entrada con package-ecosystem: pip.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
